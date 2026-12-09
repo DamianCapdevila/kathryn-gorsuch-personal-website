@@ -4,6 +4,7 @@ import { press, voyage } from '../data/press';
 import PlaceAlbum from './PlaceAlbum.astro';
 import RoleDefinition from './RoleDefinition.astro';
 import Summary from './Summary.astro';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 import '@fontsource/baskervville/latin-400.css';
 import '@fontsource/work-sans/latin-600.css';
 import '@fontsource/work-sans/latin-400.css';
@@ -16,6 +17,10 @@ const t = copy[lang];
 const home = lang === 'en' ? '/' : '/es/';
 const url = (path: string) => new URL(path, Astro.site).href;
 const canonical = url(home);
+const shareImage = url(`/images/kate-gorsuch-${lang}.jpg`);
+const shareImageAlt = lang === 'es'
+  ? 'Kate Gorsuch en bata blanca junto a su nombre y cargo de cofundadora de Sana Mujer.'
+  : 'Kate Gorsuch in her white coat beside her name and title as co-founder of Sana Mujer.';
 const interview = press[0];
 const schema = {
   '@context': 'https://schema.org', '@type': 'ProfilePage',
@@ -47,8 +52,12 @@ const schema = {
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta property="og:type" content="profile" /><meta property="og:title" content={t.title} />
   <meta property="og:description" content={t.bio} /><meta property="og:url" content={canonical} />
-  <meta property="og:image" content={url('/images/kate.webp')} /><meta property="og:image:alt" content={t.portrait} />
+  <meta property="og:image" content={shareImage} />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={shareImageAlt} />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content={shareImage} /><meta name="twitter:image:alt" content={shareImageAlt} />
   <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')}></script>
 </head>
 <body>
@@ -69,7 +78,7 @@ const schema = {
     <div class="cover-copy">
       <h1 id="kate">Kate Gorsuch, {lang === 'es' ? 'cofundadora de ' : 'co-founder of '}<a href={sana}>Sana Mujer</a></h1>
       <p>{lang === 'es' ? 'Junto a Damián Capdevila fundé una clínica en línea donde las mujeres en Estados Unidos pueden consultar en español.' : 'Damián Capdevila and I founded an online clinic where women in the United States can get care in Spanish.'}</p>
-      <a class="visit-sana" href={sana}>{lang === 'es' ? 'Visitar Sana Mujer' : 'Visit Sana Mujer'} <span aria-hidden="true">↗</span></a>
+      <a class="visit-sana" href={sana}>{lang === 'es' ? 'Visitar Sana Mujer' : 'Visit Sana Mujer'} <ArrowUpRight size={22} aria-hidden="true" focusable="false" /></a>
     </div>
     <img class="cover-photo" src="/images/kate.webp" width="654" height="795" fetchpriority="high" alt={t.portrait} />
   </div>
@@ -108,7 +117,7 @@ const schema = {
   </div></section>
   <section id="featured" class="wrap coverage">
     <h2>{t.mediaTitle}</h2>
-    <ul class="mentions">{press.map(p => <li><a href={p.href}><strong>{p.name}</strong><span>{p[lang]}</span><span class="arrow" aria-hidden="true">↗</span></a></li>)}</ul>
+    <ul class="mentions">{press.map(p => <li><a href={p.href}><strong>{p.name}</strong><span>{p[lang]}</span><ArrowUpRight size={20} aria-hidden="true" focusable="false" /></a></li>)}</ul>
     <Summary lang={lang} canonical={canonical} />
   </section>
 </main>

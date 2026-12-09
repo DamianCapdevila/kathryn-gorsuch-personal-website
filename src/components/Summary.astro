@@ -1,6 +1,7 @@
 ---
 import { copy, type Language } from '../data/profile';
 import { profileMarkdown } from '../data/summary';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 interface Props { lang: Language; canonical: string }
 const { lang, canonical } = Astro.props;
 const t = copy[lang];
@@ -11,9 +12,9 @@ const query = encodeURIComponent(prompt);
   <summary>{t.ai}<span aria-hidden="true">+</span></summary>
   <div class="summary-body">
     <div class="providers">
-      <a href={'https://chatgpt.com/?q=' + query} target="_blank" rel="noopener">ChatGPT ↗</a>
-      <a href={'https://claude.ai/new?q=' + query} target="_blank" rel="noopener">Claude ↗</a>
-      <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini ↗</a>
+      <a href={'https://chatgpt.com/?q=' + query} target="_blank" rel="noopener">ChatGPT <ArrowUpRight size={18} aria-hidden="true" focusable="false" /></a>
+      <a href={'https://claude.ai/new?q=' + query} target="_blank" rel="noopener">Claude <ArrowUpRight size={18} aria-hidden="true" focusable="false" /></a>
+      <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini <ArrowUpRight size={18} aria-hidden="true" focusable="false" /></a>
     </div>
     <p>{t.geminiHelp}</p>
     <label for="summary-prompt">{t.promptLabel}</label>

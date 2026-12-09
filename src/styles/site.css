@@ -52,7 +52,7 @@ figcaption { font-size: .83rem; color: var(--muted); line-height: 1.4; margin-to
 .cover-copy h1 a { color: inherit; text-decoration-color: #708d86; }
 .cover-copy p { margin-top: 18px; max-width: 46ch; font-size: 1.08rem; }
 .visit-sana { display: inline-flex; align-items: center; gap: .9rem; margin-top: 20px; padding: 11px 18px; background: var(--ink); color: #f3f7f8; font-weight: 500; text-decoration: none; }
-.visit-sana span { color: #d3fc83; }
+.visit-sana svg { flex: none; color: #d3fc83; }
 .visit-sana:hover { text-decoration: underline; }
 .introduction { background: var(--ink); color: #f3f7f8; }
 .introduction a { color: #d3fc83; }
@@ -84,11 +84,13 @@ dd { margin: 3px 0 17px; color: var(--muted); line-height: 1.48; }
 .mentions strong { font-size: 1.1rem; }
 .mentions a:hover strong { text-decoration: underline; }
 .mentions a > span { color: var(--muted); }
+.mentions svg { align-self: center; color: var(--muted); }
 .ai-tools { max-width: 75ch; margin-top: 34px; }
 .ai-tools summary { width: fit-content; color: var(--blue); text-decoration: underline; text-underline-offset: .21em; cursor: pointer; }
 summary span { display: none; }
 .summary-body { margin-top: 18px; }
 .providers { margin-bottom: 12px; }
+.providers a { display: inline-flex; gap: .15em; align-items: center; }
 .summary-body label { display: block; margin-top: 16px; font-size: .87rem; }
 textarea { width: 100%; resize: vertical; font: inherit; font-size: .9rem; color: var(--ink); background: var(--paper); border: 1px solid var(--muted); margin: 4px 0 8px; padding: 8px; }
 button { font: inherit; cursor: pointer; border: 1px solid var(--blue); background: var(--blue); color: var(--paper); padding: 6px 12px; }
@@ -109,7 +111,7 @@ footer p { font-size: .9rem; color: var(--muted); }
   .record { grid-template-columns: 1fr; }
   .record aside { max-width: 65ch; }
   .mentions a { grid-template-columns: 1fr auto; gap: 2px 10px; }
-  .mentions a > span:not(.arrow) { grid-row: 2; font-size: .92rem; }
-  .arrow { grid-column: 2; grid-row: 1; }
+  .mentions a > span { grid-row: 2; font-size: .92rem; }
+  .mentions svg { grid-column: 2; grid-row: 1; }
   footer { flex-wrap: wrap; }
 }
