@@ -1,0 +1,29 @@
+---
+import { type Language } from '../data/profile';
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const es = lang === 'es';
+const places = [
+  {
+    key: 'ecuador', name: 'Ecuador', caption: es ? 'Ecuador, en la clínica donde hice un mes de voluntariado.' : 'Ecuador, outside the clinic where I volunteered for a month.',
+    image: 'ecuador', width: 945, height: 1250,
+    alt: es ? 'Kate con uniforme en los escalones de la clínica en Ecuador' : 'Kate in scrubs on the steps of the clinic in Ecuador',
+  },
+  {
+    key: 'colombia', name: 'Colombia', caption: es ? 'Medellín, durante los seis meses que viví en Colombia.' : 'Medellín, during the six months I lived in Colombia.',
+    image: 'kate-in-medellin', width: 1150, height: 1533,
+    alt: es ? 'Kate con los brazos abiertos en un mirador sobre Medellín' : 'Kate with her arms outstretched at a lookout above Medellín',
+  },
+];
+---
+<fieldset class="place-album">
+  <legend class="sr-only">{es ? 'Elige un lugar del álbum de Kate' : 'Choose a place from Kate’s album'}</legend>
+  {places.map((place, i) => <Fragment>
+    <input class="sr-only place-choice" type="radio" name="album-place" id={place.key} checked={i === 0} aria-controls={'chapter-' + place.key} />
+    <label for={place.key}>{place.name}</label>
+  </Fragment>)}
+  {places.map(place => <figure id={'chapter-' + place.key} class="place-chapter">
+    <img src={'/images/' + place.image + '.webp'} width={place.width} height={place.height} alt={place.alt} loading="lazy" />
+    <figcaption>{place.caption}</figcaption>
+  </figure>)}
+</fieldset>

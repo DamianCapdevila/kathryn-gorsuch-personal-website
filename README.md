@@ -1,33 +1,15 @@
-# Nurse Practitioner Website
+# Kate Gorsuch, FNP-C
 
-Welcome to the Nurse Practitioner Website! This website is designed to provide information about a nurse practitioner named Kathryn. 
+Bilingual personal site built with Astro. English is at `/` and Spanish at `/es/`.
 
-The application, published in Azure Static Web Apps, was created using C# .NET and Blazor, with Bootstrap for styling. 
+## Local development
 
-See it running here: [here](https://www.kathryngorsuchnursepractitioner.com/) !
+Use Node 24, then run `npm ci` and `npm run dev`. Run `npm run build` to generate the static site in `dist/`, or `npm run preview` to serve that build.
 
-![image](./KathrynWebsite.png)
+## Content
 
+Profile copy, employers and source links are in `src/data/`. The HTML, structured data and agent reading list use these shared records. The album includes photos supplied by Kate. Media references and biographical material include [VoyageHouston](https://voyagehouston.com/interview/exploring-life-business-with-kathryn-gorsuch-of-sana-mujer-pllc/), [Sana Mujer](https://www.sanamujer.com/) and [Kate’s profile](https://www.sanamujer.com/kate).
 
-## Sections
+## Hosting
 
-### Home
-
-The home section of the website displays information about Kathryn, the nurse practitioner. It includes a background image and details about Kathryn's name, title, and contact information. There's also a button to contact Kathryn via email.
-
-### About
-
-The About section provides information about Kathryn herself, including a description, list of skills, and additional details or quotes.
-
-### Customers
-
-The Customers section displays information about Kathryn's customers. It includes a grid of customer logos linked to their respective websites.
-
-## Dependencies
-
-The Nurse Practitioner Website relies on the following dependencies:
-
-- C# .NET
-- Blazor
-- Bootstrap
-
+Vercel uses the Astro preset at the repository root. The default canonical origin is the personal domain from the previous website. Set `SITE_URL` at build time if the public domain changes. The sitemap and crawler files are generated with the same origin.

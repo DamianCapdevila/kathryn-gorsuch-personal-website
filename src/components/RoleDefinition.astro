@@ -1,0 +1,48 @@
+---
+import { copy, type Language } from '../data/profile';
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const t = copy[lang];
+---
+<details class="role-definition">
+  <summary>{t.credential} <span aria-hidden="true">ⓘ</span></summary>
+  <div class="explanation">
+    {t.roleDefinition}
+    <a href="https://www.aanp.org/about/all-about-nps/whats-a-nurse-practitioner">{lang === 'es' ? 'Más información en AANP (en inglés)' : 'Learn more from AANP'}</a>
+  </div>
+</details>
+<style>
+  .role-definition { max-width: 46ch; }
+  summary { display: flex; gap: .4em; align-items: center; width: fit-content; min-height: 36px; cursor: pointer; color: var(--blue); text-decoration: underline dotted; text-underline-offset: .25em; }
+  summary::-webkit-details-marker { display: none; }
+  summary span { display: inline; }
+  .explanation { background: var(--sheet); padding: 14px 16px; margin-top: 4px; font-size: .95rem; }
+  .explanation a { display: block; width: fit-content; margin-top: 6px; }
+</style>
+<script>
+  const details = document.querySelector<HTMLDetailsElement>('.role-definition');
+  const summary = details?.querySelector('summary');
+  if (details && summary) {
+    let preview = false;
+    summary.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse' && !details.open) {
+        preview = true;
+        details.open = true;
+      }
+    });
+    details.addEventListener('pointerleave', () => {
+      if (preview && !details.contains(document.activeElement)) details.open = false;
+      preview = false;
+    });
+    summary.addEventListener('click', (event) => {
+      if (preview) event.preventDefault();
+      preview = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !details.open) return;
+      if (details.contains(document.activeElement)) summary.focus();
+      preview = false;
+      details.open = false;
+    });
+  }
+</script>

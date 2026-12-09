@@ -1,0 +1,118 @@
+---
+import { copy, sana, kateAtSana, linkedIn, companies, type Language } from '../data/profile';
+import { press, voyage } from '../data/press';
+import PlaceAlbum from './PlaceAlbum.astro';
+import RoleDefinition from './RoleDefinition.astro';
+import Summary from './Summary.astro';
+import '@fontsource/baskervville/latin-400.css';
+import '@fontsource/work-sans/latin-600.css';
+import '@fontsource/work-sans/latin-400.css';
+import '@fontsource/work-sans/latin-500.css';
+import '../styles/site.css';
+
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const t = copy[lang];
+const home = lang === 'en' ? '/' : '/es/';
+const url = (path: string) => new URL(path, Astro.site).href;
+const canonical = url(home);
+const interview = press[0];
+const schema = {
+  '@context': 'https://schema.org', '@type': 'ProfilePage',
+  url: canonical, inLanguage: lang, name: t.title, description: t.bio,
+  mainEntity: {
+    '@type': 'Person', '@id': url('/#kate'), name: 'Kathryn Gorsuch', alternateName: 'Kate Gorsuch',
+    honorificSuffix: 'FNP-C', jobTitle: t.role, description: t.bio, knowsLanguage: ['en', 'es'],
+    image: url('/images/kate.webp'), sameAs: [kateAtSana, linkedIn],
+    worksFor: companies.map(c => ({
+      '@type': 'Organization', ...c,
+      ...(c.url === sana && { founder: { '@id': url('/#kate') } }),
+    })),
+    alumniOf: ['University of Michigan', 'Vanderbilt University'].map(name => ({ '@type': 'CollegeOrUniversity', name })),
+  },
+  citation: press.map(p => ({ '@type': 'WebPage', name: p.name + ' · ' + p[lang], url: p.href })),
+};
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{t.title}</title><meta name="description" content={t.bio} />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="en" href={url('/')} />
+  <link rel="alternate" hreflang="es" href={url('/es/')} />
+  <link rel="alternate" hreflang="x-default" href={url('/')} />
+  <link rel="alternate" type="text/markdown" href={home + 'index.md'} />
+  <link rel="describedby" href="/llms.txt" type="text/plain" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="profile" /><meta property="og:title" content={t.title} />
+  <meta property="og:description" content={t.bio} /><meta property="og:url" content={canonical} />
+  <meta property="og:image" content={url('/images/kate.webp')} /><meta property="og:image:alt" content={t.portrait} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')}></script>
+</head>
+<body>
+<a class="skip" href="#main">{t.skip}</a>
+<header class="wrap mast" id="home">
+  <a class="brand-name" href={home}>Kathryn Gorsuch, FNP-C</a>
+  <div class="top-links">
+    <nav aria-label={t.navigation}><a href="#about">{t.story}</a><a href="#featured">{t.press}</a><a href="#contact">{t.contact}</a></nav>
+    <nav class="langs" aria-label={t.languages}>
+      <a href="/" lang="en" hreflang="en" aria-label="English" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="/es/" lang="es" hreflang="es" aria-label="Español" aria-current={lang === 'es' ? 'page' : undefined}>ES</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap cover">
+    <div class="cover-copy">
+      <h1 id="kate">Kate Gorsuch, {lang === 'es' ? 'cofundadora de ' : 'co-founder of '}<a href={sana}>Sana Mujer</a></h1>
+      <p>{lang === 'es' ? 'Junto a Damián Capdevila fundé una clínica en línea donde las mujeres en Estados Unidos pueden consultar en español.' : 'Damián Capdevila and I founded an online clinic where women in the United States can get care in Spanish.'}</p>
+      <a class="visit-sana" href={sana}>{lang === 'es' ? 'Visitar Sana Mujer' : 'Visit Sana Mujer'} <span aria-hidden="true">↗</span></a>
+    </div>
+    <img class="cover-photo" src="/images/kate.webp" width="654" height="795" fetchpriority="high" alt={t.portrait} />
+  </div>
+  <div class="introduction"><div class="wrap work-intro">
+    <section id="customers"><h2>{t.work}</h2><ul class="practice-list">{companies.map(c => <li><a href={c.url}>{c.name}</a></li>)}</ul></section>
+  </div></div>
+  <div class="clinical"><div class="wrap record">
+    <article id="about">
+      <h2>{t.aboutTitle}</h2>
+      <p>{t.alivio}</p><p>{t.telehealth}</p>
+      <a class="source" href={interview.href}>{t.interviewLink}</a>
+      <h3>{t.roots}</h3><p>{t.about}</p>
+      <PlaceAlbum lang={lang} />
+    </article>
+    <aside aria-labelledby="education"><h2 id="education">{t.education}</h2>
+      <dl>
+        <dt>University of Michigan</dt><dd>{t.michigan}</dd>
+        <dt>Vanderbilt University</dt><dd>{t.vanderbilt}</dd>
+        <dt id="fnp-c">FNP-C</dt>
+        <dd><RoleDefinition lang={lang} /></dd>
+        <dt>{t.clinical}</dt><dd>{t.experience}</dd>
+      </dl>
+      <a class="source" href={kateAtSana}>{t.more}</a>
+      <figure class="archive-photo"><img src="/images/kate-nursing.webp" width="1150" height="647" alt={lang === 'es' ? 'Kate con uniforme y estetoscopio en un puesto de enfermería' : 'Kate in scrubs with a stethoscope at a nursing station'} loading="lazy" />
+        <figcaption>{lang === 'es' ? 'En el puesto de enfermería.' : 'At the nursing station.'}</figcaption></figure>
+    </aside>
+  </div></div>
+  <section class="work-album"><div class="wrap">
+    <h2>{t.openingClinic}</h2><p>{t.launchStory}</p><a class="source" href={voyage.href}>{t.voyageLink}</a>
+    <div class="work-photos">
+      <figure><img src="/images/kate-desk.webp" width="1150" height="1533" loading="lazy"
+      alt={lang === 'es' ? 'Kate mira a cámara desde su escritorio, con el portátil abierto' : 'Kate looking at the camera from her desk with her laptop open'} /><figcaption>{lang === 'es' ? 'En mi escritorio, entre portátiles y apuntes.' : 'At my desk with my laptops and notes.'}</figcaption></figure>
+      <figure><img src="/images/kate-window.webp" width="1150" height="1533" loading="lazy" alt={lang === 'es' ? 'Kate trabajando con el portátil junto a una ventana' : 'Kate working on her laptop by the window'} /><figcaption>{lang === 'es' ? 'Mi rincón junto a la ventana.' : 'My spot by the window.'}</figcaption></figure>
+      <figure><img src="/images/kate-recording.webp" width="1150" height="1533" loading="lazy" alt={lang === 'es' ? 'Kate con bata blanca frente a un móvil y un aro de luz' : 'Kate in her white coat in front of a phone and ring light'} /><figcaption>{lang === 'es' ? 'Preparando una grabación. Foto publicada en ' : 'Setting up to record. Photo published in '}<a href={voyage.href}>VoyageHouston</a>.</figcaption></figure>
+    </div>
+  </div></section>
+  <section id="featured" class="wrap coverage">
+    <h2>{t.mediaTitle}</h2>
+    <ul class="mentions">{press.map(p => <li><a href={p.href}><strong>{p.name}</strong><span>{p[lang]}</span><span class="arrow" aria-hidden="true">↗</span></a></li>)}</ul>
+    <Summary lang={lang} canonical={canonical} />
+  </section>
+</main>
+<footer class="wrap" id="contact"><div><h2>{t.contact}</h2><p>Kathryn Gorsuch, FNP-C</p></div>
+  <div class="foot-links"><a href="mailto:kathryngorsuch1226@gmail.com">{t.email}</a><a href={linkedIn}>LinkedIn</a></div>
+</footer>
+</body></html>

@@ -1,0 +1,42 @@
+---
+import { copy, type Language } from '../data/profile';
+import { profileMarkdown } from '../data/summary';
+interface Props { lang: Language; canonical: string }
+const { lang, canonical } = Astro.props;
+const t = copy[lang];
+const prompt = [t.prompt, canonical, profileMarkdown(lang)].join('\n\n');
+const query = encodeURIComponent(prompt);
+---
+<details class="ai-tools">
+  <summary>{t.ai}<span aria-hidden="true">+</span></summary>
+  <div class="summary-body">
+    <div class="providers">
+      <a href={'https://chatgpt.com/?q=' + query} target="_blank" rel="noopener">ChatGPT ↗</a>
+      <a href={'https://claude.ai/new?q=' + query} target="_blank" rel="noopener">Claude ↗</a>
+      <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini ↗</a>
+    </div>
+    <p>{t.geminiHelp}</p>
+    <label for="summary-prompt">{t.promptLabel}</label>
+    <textarea id="summary-prompt" rows="3" readonly>{prompt}</textarea>
+    <button hidden id="copy-prompt" data-success={t.copied} data-manual={t.manual}>{t.copy}</button>
+    <span role="status" id="copy-status"></span>
+  </div>
+</details>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#copy-prompt');
+  const field = document.querySelector<HTMLTextAreaElement>('#summary-prompt');
+  const status = document.querySelector('#copy-status');
+  if (button && field && status) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(field.value);
+        status.textContent = button.dataset.success ?? '';
+      } catch {
+        field.focus();
+        field.select();
+        status.textContent = button.dataset.manual ?? '';
+      }
+    });
+  }
+</script>
