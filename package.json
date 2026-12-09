@@ -9,6 +9,7 @@
     "astro": "7.4.14",
     "@fontsource/baskervville": "^5.0.0",
     "@fontsource/work-sans": "^5.0.0",
-    "@lucide/astro": "^1.89.0"
+    "@lucide/astro": "^1.89.0",
+    "@vercel/analytics": "^2.0.1"
   }
 }

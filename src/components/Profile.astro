@@ -5,6 +5,7 @@ import PlaceAlbum from './PlaceAlbum.astro';
 import RoleDefinition from './RoleDefinition.astro';
 import Summary from './Summary.astro';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import Analytics from '@vercel/analytics/astro';
 import '@fontsource/baskervville/latin-400.css';
 import '@fontsource/work-sans/latin-600.css';
 import '@fontsource/work-sans/latin-400.css';
@@ -124,4 +125,5 @@ const schema = {
 <footer class="wrap" id="contact"><div><h2>{t.contact}</h2><p>Kathryn Gorsuch, FNP-C</p></div>
   <div class="foot-links"><a href="mailto:kathryngorsuch1226@gmail.com">{t.email}</a><a href={linkedIn}>LinkedIn</a></div>
 </footer>
+<Analytics />
 </body></html>
