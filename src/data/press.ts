@@ -26,6 +26,12 @@ export const press = [
     "es": "La guía de Kate sobre anticonceptivos para mujeres migrantes en EE. UU."
   },
   {
+    "name": "Pillintrip",
+    "href": "https://pillintrip.com/support/editor/kathryn-kate-gorsuch",
+    "en": "Kate’s professional profile",
+    "es": "Perfil profesional de Kate"
+  },
+  {
     "name": "MyRGV.com",
     "href": "https://myrgv.com/local-news/2026/11/13/sana-mujer-introduces-spanish-first-telemedicine-platform-for-women/",
     "en": "Coverage of the launch of Sana Mujer",
